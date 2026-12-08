@@ -180,23 +180,102 @@
 # media: float = total_gols / len(range(1, total_jogos + 1)) # ao invés de colocarmos total_gols / 3, podemos utilizar len(range(1, 4)), que vai retornar o tamanho do range, que é 3.
 # print(f"A média de gols do Brasil nos {total_jogos} jogos foi: {media:.2f}\n")
 
+# nota_valida: bool = False
+# while nota_valida == False:
+#     try:
+#         nota_jogador = input("Digite a nota do jogador: ")
+#         nota_jogador = float(nota_jogador)
+#         if nota_jogador < 0 or nota_jogador > 10:
+#             print("A nota do jogador deve ser entre 0 e 10!")
+#         else:
+#             nota_valida = True
+#     except ValueError:
+#         print("Você precisa digitar um número!")
+# print(f"A nota do jogador é: {nota_jogador}")
 
 
+# Versão 1 app Sorvete
+# sorvete = input("Você quer sorvete? (sim/não): ")
+# if sorvete.lower() == "sim":
+#     print("Escolha o sabor do sorvete: ")
+#     print("Digite 1 para o Sabor Morango ")
+#     print("Digite 2 para o Sabor Chocolate ")
+#     print("Digite 3 para o Sabor Maracujá ")
+#     teste_sabor: bool = False
+#     while not teste_sabor:
+#         try:
+#             sabor = int(input("Digite o número que corresponde ao sabor que você deseja: "))
+#             if sabor == 1:
+#                 print("Você escolheu Morango, e o valor é de R$ 3,50")
+#                 teste_sabor = True
+#                 troco = str(input("Você precisa de troco? (sim/não): "))
+#                 if troco == "sim":
+#                     money = int(input("Pra quanto? "))
+#                     print(f"Ok! Aqui está o seu troco R$ {money - 3.5}")
+#             elif sabor == 2:
+#                 print("Você escolheu Chocolate e o valor é de R$ 4,00")
+#                 teste_sabor = True
+#                 troco = str(input("Você precisa de troco? (sim/não): "))
+#                 if troco == "sim":
+#                     money = int(input("Pra quanto? "))
+#                     print(f"Ok! Aqui está o seu troco R$ {money - 4}")
+#                 else:
+#                     print("Nem tenho pra trocar, oh! ")
+#             elif sabor == 3:
+#                 print("Você escolheu de Maracujá e o valor é de R$ 3,00")
+#                 teste_sabor = True
+#                 troco = str(input("Você precisa de troco? (sim/não): "))
+#                 if troco == "sim":
+#                     money = int(input("Pra quanto? "))
+#                     print(f"Ok! Aqui está o seu troco R$ {money - 3}")
+#             else:
+#                 print("Número inválido. Escolha 1, 2 ou 3.")
+#         except ValueError:
+#             print("Você precisa dizer um número válido")
+#     print("Obrigado, até a próxima!")
+# else:
+#     print("Nem queria te vender mesmo!")
 
-nota_valida: bool = False
-while nota_valida == False:
-    try:
-        nota_jogador = input("Digite a nota do jogador: ")
-        nota_jogador = float(nota_jogador)
-        if nota_jogador < 0 or nota_jogador > 10:
-            print("A nota do jogador deve ser entre 0 e 10!")
-        else:
-            nota_valida = True
-    except ValueError:
-        print("Você precisa digitar um número!")
-print(f"A nota do jogador é: {nota_jogador}")
+# Versão 2 app Sorvete
 
+sabores = {
+    1: ("Morango", 3.50),
+    2: ("Chocolate", 4.00),
+    3: ("Maracujá", 3.00),
+}
 
+sorvete = input("Você quer sorvete? (sim/não): ")
 
+if sorvete.lower() == "sim":
+    print("Escolha o sabor do sorvete:")
+    for numero, (nome, preco) in sabores.items():
+        print(f"Digite {numero} para o Sabor {nome} (R$ {preco:.2f})")
 
+    teste_sabor = False
+    while not teste_sabor:
+        try:
+            sabor = int(input("Digite o número que corresponde ao sabor que você deseja: "))
 
+            if sabor in sabores:
+                nome, preco = sabores[sabor]
+                print(f"Você escolheu {nome}, e o valor é de R$ {preco:.2f}")
+                teste_sabor = True
+
+                troco = input("Você precisa de troco? (sim/não): ").lower()
+                if troco == "sim":
+                    money = float(input("Pra quanto? "))
+                    if money >= preco:
+                        print(f"Ok! Aqui está o seu troco R$ {money - preco:.2f}")
+                    else:
+                        print("Esse valor não dá nem pra pagar o sorvete, oh!")
+                else:
+                    print("Perfeito, obrigado!")
+            else:
+                print("Número inválido. Escolha 1, 2 ou 3.")
+
+        except ValueError:
+            print("Você precisa dizer um número válido")
+
+    print("Obrigado, até a próxima!")
+else:
+    print("Nem queria te vender mesmo!")
