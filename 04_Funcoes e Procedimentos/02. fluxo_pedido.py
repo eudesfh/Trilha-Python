@@ -35,14 +35,17 @@ def registrar_processamento(numero_pedido: int, valor: float) -> None:
     """
     print(f"Pedido #{numero_pedido} processado com o valor de R$ {valor:.2f}")
 
-
+# Variável para armazenar o número do pedido
 numero_pedido: int = 1058
+
+# 1. Chamando a primeira função de mostrar o início de processamento
 mostrar_inicio_processamento(numero_pedido)
 
+# 2. Criando uma variável pra chamar a segunda função
 valor_final = calcular_total(
     preco=89.90,
     qtde=3,
     desconto=0.10
     )
-
+# 3. Terceira função de registro de do pedido
 registrar_processamento(numero_pedido, valor_final)
