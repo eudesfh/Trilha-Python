@@ -18,12 +18,12 @@
 
 def converter_celsius_para_fahrenheit(celsius: float) -> float:
     """
-    Converte a temperatura da escala celsius para fahrenheit
+    Converte uma temperatura de Celsius para Fahrenheit
+    usando a fórmula (celsius * 9 / 5) + 32.
     Args:
-        celsius: temperatura desejada.
-        (celsius * 9 / 5) + 32: base de cálculo para conversão.
+        celsius: temperatura em graus Celsius.
     Returns:
-        Temperatura celsius convertida em fahrenheit
+        A temperatura convertida em Fahrenheit (float).
     """
     fahrenheit = (celsius * 9 / 5 ) + 32
     return fahrenheit
